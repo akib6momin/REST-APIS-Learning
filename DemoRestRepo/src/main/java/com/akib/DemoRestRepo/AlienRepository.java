@@ -35,4 +35,8 @@ public class AlienRepository {
 		
 		return null;
 	}
+	
+	public void addAlien(Alien a) {
+		aliens.add(a);
+	}
 }
