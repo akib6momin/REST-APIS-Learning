@@ -2,6 +2,7 @@ package com.akib.DemoRestRepo;
 
 import java.util.List;
 
+import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
@@ -29,6 +30,7 @@ public class AlienResource {
 	
 	@POST
 	@Path("addalien")
+	@Consumes({MediaType.APPLICATION_XML, MediaType.APPLICATION_JSON})
 	public Alien addAlien(Alien a) {
 		System.out.println(a);
 		
