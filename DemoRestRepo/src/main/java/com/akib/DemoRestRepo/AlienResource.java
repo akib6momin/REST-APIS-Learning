@@ -15,13 +15,13 @@ public class AlienResource {
 	AlienRepository repo = new AlienRepository();
 	
 	@GET
-	@Produces(MediaType.APPLICATION_XML)
+	@Produces({MediaType.APPLICATION_JSON, MediaType.APPLICATION_XML})
 	public List<Alien> getAliens(){
 		return repo.getAliensFromRepo();
 	}
 	
 	@GET
-	@Produces(MediaType.APPLICATION_XML)
+	@Produces({MediaType.APPLICATION_JSON, MediaType.APPLICATION_XML})
 	@Path("alienById/{id}")
 	public Alien getById(@PathParam("id") int id) {
 		return repo.getAlienByID(id);
