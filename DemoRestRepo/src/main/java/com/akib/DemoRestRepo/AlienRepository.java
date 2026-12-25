@@ -83,4 +83,19 @@ public class AlienRepository {
 			System.out.println(e);
 		}
 	}
+	
+	public void update(Alien a) {
+		String sql = "update alien set name=?, points=? where id=?";
+		pstmt = util.getPreparedStatement(con, sql);
+		try {
+	
+			pstmt.setString(1, a.getName());
+			pstmt.setInt(2, a.getPoints());
+			pstmt.setInt(3, a.getId());
+			
+			pstmt.execute();
+		} catch (SQLException e) {
+			System.out.println(e);
+		}
+	}
 }
