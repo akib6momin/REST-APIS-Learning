@@ -98,4 +98,18 @@ public class AlienRepository {
 			System.out.println(e);
 		}
 	}
+	
+	public void delete(int id) {
+		String query = "delete from alien where id=?";
+		pstmt = util.getPreparedStatement(con, query);
+		
+		try {
+			pstmt.setInt(1, id);
+			
+			pstmt.executeUpdate();
+			
+		} catch (SQLException e) {
+			System.out.println(e);
+		}
+	}
 }
