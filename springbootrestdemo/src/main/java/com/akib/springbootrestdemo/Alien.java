@@ -1,10 +1,15 @@
 package com.akib.springbootrestdemo;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
 
+@Entity
 public class Alien {
+	
 	
 	private String name;
 	private int points;
+	@Id
 	private int id;
 	public String getName() {
 		return name;
